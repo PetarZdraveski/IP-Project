@@ -1,0 +1,55 @@
+<div class="form-container">
+  <h2>📝 Add Your Progress</h2>
+  <p class="form-subtitle">Track your daily fitness journey</p>
+
+  <form (ngSubmit)="submit()">
+    <div class="form-group">
+      <label>📅 Date</label>
+      <input type="date" [(ngModel)]="entry.date" name="date" required>
+    </div>
+
+    <div class="form-group">
+      <label>👣 Steps</label>
+      <input type="number" placeholder="Enter your steps"
+             [(ngModel)]="entry.steps" name="steps" min="0">
+    </div>
+
+    <div class="form-group">
+      <label>⚖️ Weight (kg)</label>
+      <input type="number" placeholder="Enter your weight"
+             [(ngModel)]="entry.weight" name="weight" step="0.1" min="0">
+    </div>
+
+    <div class="form-group">
+      <label>🔥 Calories <span class="optional">(optional)</span></label>
+      <input type="number" placeholder="Calories burned or consumed"
+             [(ngModel)]="entry.calories" name="calories" min="0">
+    </div>
+
+    <div class="form-group">
+      <label>🏃 Workout Type <span class="optional">(optional)</span></label>
+      <input type="text" placeholder="e.g., Running, Gym, Yoga"
+             [(ngModel)]="entry.workoutType" name="workoutType">
+    </div>
+
+    <div class="form-group">
+      <label>⏱️ Workout Duration</label>
+      <div class="duration-inputs">
+        <div class="duration-field">
+          <input type="number" placeholder="Hours"
+                 [(ngModel)]="entry.durationHours" name="durationHours" min="0" max="23">
+          <span class="duration-label">Hours</span>
+        </div>
+        <div class="duration-field">
+          <input type="number" placeholder="Minutes"
+                 [(ngModel)]="entry.durationMinutes" name="durationMinutes" min="0" max="59">
+          <span class="duration-label">Minutes</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit">
+      <span>💾 Save Progress</span>
+    </button>
+  </form>
+</div>
